@@ -29,7 +29,6 @@
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; height: auto; display: block; object-fit: cover; }
 
-    /* Nav */
     nav {
       position: fixed; top: 0; width: 100%; background: rgba(250,248,245,0.92);
       backdrop-filter: blur(12px); z-index: 100; padding: 0.9rem 0;
@@ -50,7 +49,6 @@
     }
     .cta-btn:hover { background: var(--sage-dark); transform: translateY(-1px); }
 
-    /* Hero */
     .hero {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
       text-align: center; color: white; padding: 8rem 1.5rem 4rem;
@@ -65,13 +63,11 @@
     .btn-outline { border: 1.5px solid white; padding: 0.95rem 2.1rem; border-radius: 50px; font-weight: 500; }
     .btn-primary:hover, .btn-outline:hover { transform: translateY(-2px); }
 
-    /* Sections */
     section { padding: 5.5rem 1.5rem; }
     .container { max-width: 1100px; margin: 0 auto; }
     .section-title { text-align: center; font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 0.6rem; color: var(--sage-dark); }
     .section-sub { text-align: center; color: var(--muted); margin-bottom: 3.2rem; font-size: 1.05rem; max-width: 620px; margin-left: auto; margin-right: auto; }
 
-    /* Services */
     .services { background: var(--cream); }
     .services-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem;
@@ -84,21 +80,24 @@
     .service-card img { height: 220px; width: 100%; }
     .service-card h3 { padding: 1.4rem 1.6rem 0.4rem; font-size: 1.45rem; }
     .service-card p { padding: 0 1.6rem 1.6rem; color: var(--muted); font-size: 0.97rem; }
+    .price { font-weight: 600; color: var(--sage); margin-top: 0.5rem; }
 
-    /* About */
     .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
     .about-text h2 { font-size: 2.5rem; margin-bottom: 1.2rem; }
     .about-text p { margin-bottom: 1rem; color: #444; }
     .about-img { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.12); }
     .about-img img { height: 420px; width: 100%; }
 
-    /* Areas */
+    .process { background: white; }
+    .process-steps { display: grid; gap: 1.5rem; max-width: 800px; margin: 0 auto; }
+    .step { background: var(--cream); padding: 1.5rem; border-radius: 16px; border-left: 4px solid var(--gold); }
+    .step h3 { margin-bottom: 0.5rem; color: var(--sage-dark); }
+
     .areas { background: linear-gradient(135deg, var(--sage-dark) 0%, #3d5240 100%); color: white; text-align: center; }
     .areas .section-title { color: white; }
     .areas-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.8rem; }
     .area-tag { background: rgba(255,255,255,0.12); padding: 0.55rem 1.3rem; border-radius: 50px; font-size: 0.95rem; backdrop-filter: blur(4px); }
 
-    /* Contact */
     .contact-form {
       max-width: 580px; margin: 0 auto; background: white; padding: 2.5rem;
       border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);
@@ -118,7 +117,6 @@
     .note { text-align: center; margin-top: 1.4rem; color: var(--muted); font-size: 0.88rem; }
     .direct-contact { text-align: center; margin-top: 2rem; color: #555; }
 
-    /* Footer */
     footer { background: #1c1c1c; color: #aaa; text-align: center; padding: 2.5rem 1.5rem; font-size: 0.9rem; }
     footer .disclaimer { margin-top: 1rem; font-size: 0.78rem; color: #777; max-width: 720px; margin-left: auto; margin-right: auto; line-height: 1.5; }
 
@@ -138,6 +136,7 @@
       </div>
       <ul class="nav-links">
         <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#areas">Areas</a></li>
         <li><a href="#book">Book</a></li>
@@ -163,19 +162,47 @@
       <p class="section-sub">Designed purely for deep relaxation and muscle ease. No clinical claims — just genuine, soothing oil massage.</p>
       <div class="services-grid">
         <div class="service-card">
-          <img src="https://images.pexels.com/photos/6629609/pexels-photo-6629609.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hands with massage oil">
+          <img src="https://images.pexels.com/photos/6629609/pexels-photo-6629609.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hands applying massage oil">
           <h3>Full Body Oil Massage</h3>
           <p>A flowing, full-body session with warm oils to ease overall tension, soothe tired muscles and help you completely unwind after a demanding week.</p>
+          <p class="price">60 minutes — £25<br>90 minutes — £30</p>
         </div>
         <div class="service-card">
-          <img src="https://images.pexels.com/photos/6186744/pexels-photo-6186744.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hands massaging back">
+          <img src="https://images.pexels.com/photos/6186744/pexels-photo-6186744.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Oil massage hands on back">
           <h3>Post-Workout Recovery</h3>
           <p>Ideal after hard training. Focused work on tight areas to help muscles relax and recover, leaving you feeling looser and more refreshed.</p>
+          <p class="price">60 minutes — £25<br>90 minutes — £30</p>
         </div>
         <div class="service-card">
-          <img src="https://images.pexels.com/photos/7365398/pexels-photo-7365398.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Relaxing back massage">
+          <img src="https://images.pexels.com/photos/7365398/pexels-photo-7365398.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Relaxing oil massage">
           <h3>De-Stress & Restore</h3>
           <p>The perfect reset after a long, stressful week. Slow, rhythmic strokes that promote deep relaxation and a sense of calm.</p>
+          <p class="price">60 minutes — £25<br>90 minutes — £30</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <div class="container">
+      <h2 class="section-title">How Booking Works</h2>
+      <p class="section-sub">Simple, clear, and focused on your comfort and boundaries.</p>
+      <div class="process-steps">
+        <div class="step">
+          <h3>1. Agree a time</h3>
+          <p>Get in touch via the form or phone. We confirm the date, time, duration (60 or 90 minutes), and your location in the Fylde.</p>
+        </div>
+        <div class="step">
+          <h3>2. Consent & preferences form</h3>
+          <p>Once the time is agreed, I’ll send you a short Consent & Preferences Form. It explains the areas normally covered, lets you tick any areas you want excluded, note specific spots of focus or requirements, choose your preferred pressure (soft / medium / hard / mixed), and agree a simple stop signal. You complete it and send it back before I arrive.</p>
+        </div>
+        <div class="step">
+          <h3>3. On arrival</h3>
+          <p>We quickly review the form together. You sign it (or any updates), we confirm the stop signal, and only then does the massage begin. You remain in full control throughout — say “stop” or use the agreed signal at any time and everything stops immediately.</p>
+        </div>
+        <div class="step">
+          <h3>4. During the session</h3>
+          <p>I follow the preferences on your form, check pressure as we go, and keep everything professional and relaxing with quality oils and a portable table. Sessions are 60 minutes (£25) or 90 minutes (£30).</p>
         </div>
       </div>
     </div>
@@ -189,10 +216,10 @@
           <p>I’m Mr Massage, bringing professional, relaxing oil massage directly to your home or accommodation across the Fylde area.</p>
           <p>Whether you’ve been hitting the gym hard and need your body to properly relax, or you’ve had a demanding week and simply want to switch off, I focus on what matters: genuine, skilled hands-on work that helps you feel better.</p>
           <p>All sessions use quality oils, a proper portable table, and a calm, professional approach. I travel to you — no need to leave home.</p>
-          <p><strong>Sessions available:</strong> 60 or 90 minutes. Contact me for current availability and rates.</p>
+          <p><strong>Sessions:</strong> 60 minutes — £25 &nbsp;|&nbsp; 90 minutes — £30. Contact me for current availability.</p>
         </div>
         <div class="about-img">
-          <img src="https://images.pexels.com/photos/6187264/pexels-photo-6187264.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Professional oil massage">
+          <img src="https://images.pexels.com/photos/6629609/pexels-photo-6629609.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hands applying oil massage">
         </div>
       </div>
     </div>
@@ -218,7 +245,7 @@
   <section id="book">
     <div class="container">
       <h2 class="section-title">Book Your Relaxing Massage</h2>
-      <p class="section-sub">Ready to unwind? Get in touch to check availability.</p>
+      <p class="section-sub">Ready to unwind? Get in touch to check availability. 60 min £25 / 90 min £30.</p>
       <form class="contact-form" onsubmit="handleSubmit(event)">
         <div class="form-group">
           <label for="name">Your Name</label>
@@ -235,9 +262,10 @@
         <div class="form-group">
           <label for="service">Preferred Session</label>
           <select id="service" name="service">
-            <option>Full Body Oil Massage (60 min)</option>
-            <option>Full Body Oil Massage (90 min)</option>
-            <option>Post-Workout Focus</option>
+            <option>Full Body Oil Massage — 60 min (£25)</option>
+            <option>Full Body Oil Massage — 90 min (£30)</option>
+            <option>Post-Workout Focus — 60 min (£25)</option>
+            <option>Post-Workout Focus — 90 min (£30)</option>
             <option>Not sure — advise me</option>
           </select>
         </div>
