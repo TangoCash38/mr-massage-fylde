@@ -1,1 +1,273 @@
-PLACEHOLDER_WILL_BE_REPLACED
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr Massage | Mobile Relaxing Massage in the Fylde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sage: #4a5d4a;
+      --sage-dark: #2d3a2d;
+      --gold: #c4a35a;
+      --cream: #f7f4ef;
+      --warm: #faf8f5;
+      --text: #2a2a2a;
+      --muted: #6b6b6b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: var(--warm);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .logo-text { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; width: 100%; background: rgba(250,248,245,0.92);
+      backdrop-filter: blur(12px); z-index: 100; padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;
+      padding: 0 1.5rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.6rem; }
+    .logo-text { font-size: 1.85rem; color: var(--sage-dark); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { font-weight: 500; color: var(--sage-dark); font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .cta-btn {
+      background: var(--sage); color: white; padding: 0.65rem 1.5rem; border-radius: 50px;
+      font-weight: 500; font-size: 0.95rem; transition: all 0.2s;
+    }
+    .cta-btn:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; color: white; padding: 8rem 1.5rem 4rem;
+      background: linear-gradient(rgba(20,30,20,0.45), rgba(20,30,20,0.55)),
+        url('https://images.pexels.com/photos/6629609/pexels-photo-6629609.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+    }
+    .hero-content { max-width: 820px; }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 1.1; margin-bottom: 1.2rem; font-weight: 500; }
+    .hero p { font-size: 1.2rem; margin-bottom: 2.2rem; font-weight: 300; max-width: 640px; margin-left: auto; margin-right: auto; opacity: 0.95; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: #1a1a1a; padding: 0.95rem 2.1rem; border-radius: 50px; font-weight: 600; }
+    .btn-outline { border: 1.5px solid white; padding: 0.95rem 2.1rem; border-radius: 50px; font-weight: 500; }
+    .btn-primary:hover, .btn-outline:hover { transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 5.5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-title { text-align: center; font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 0.6rem; color: var(--sage-dark); }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 3.2rem; font-size: 1.05rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+
+    /* Services */
+    .services { background: var(--cream); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem;
+    }
+    .service-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+    .service-card img { height: 220px; width: 100%; }
+    .service-card h3 { padding: 1.4rem 1.6rem 0.4rem; font-size: 1.45rem; }
+    .service-card p { padding: 0 1.6rem 1.6rem; color: var(--muted); font-size: 0.97rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+    .about-text h2 { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .about-text p { margin-bottom: 1rem; color: #444; }
+    .about-img { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.12); }
+    .about-img img { height: 420px; width: 100%; }
+
+    /* Areas */
+    .areas { background: linear-gradient(135deg, var(--sage-dark) 0%, #3d5240 100%); color: white; text-align: center; }
+    .areas .section-title { color: white; }
+    .areas-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.8rem; }
+    .area-tag { background: rgba(255,255,255,0.12); padding: 0.55rem 1.3rem; border-radius: 50px; font-size: 0.95rem; backdrop-filter: blur(4px); }
+
+    /* Contact */
+    .contact-form {
+      max-width: 580px; margin: 0 auto; background: white; padding: 2.5rem;
+      border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+    .form-group { margin-bottom: 1.15rem; }
+    label { display: block; margin-bottom: 0.35rem; font-weight: 500; font-size: 0.95rem; }
+    input, textarea, select {
+      width: 100%; padding: 0.85rem 1rem; border: 1px solid #e0e0e0; border-radius: 10px;
+      font-family: inherit; font-size: 1rem; background: #fafafa; transition: border 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sage); background: white; }
+    button[type="submit"] {
+      width: 100%; background: var(--sage); color: white; border: none; padding: 1rem;
+      border-radius: 10px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    button[type="submit"]:hover { background: var(--sage-dark); }
+    .note { text-align: center; margin-top: 1.4rem; color: var(--muted); font-size: 0.88rem; }
+    .direct-contact { text-align: center; margin-top: 2rem; color: #555; }
+
+    /* Footer */
+    footer { background: #1c1c1c; color: #aaa; text-align: center; padding: 2.5rem 1.5rem; font-size: 0.9rem; }
+    footer .disclaimer { margin-top: 1rem; font-size: 0.78rem; color: #777; max-width: 720px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+    @media (max-width: 800px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      .hero { padding-top: 7rem; }
+      .about-img img { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-text">Mr Massage</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#areas">Areas</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+      <a href="#book" class="cta-btn">Book Now</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Been Working Out Hard?<br>Need a Real Relaxing Massage?</h1>
+      <p>After a tough week or intense training, look no further than Mr Massage. Professional mobile oil massages that melt away tension — I come to you across the Fylde.</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn-primary">Book Your Session</a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">Relaxing Body Massages</h2>
+      <p class="section-sub">Designed purely for deep relaxation and muscle ease. No clinical claims — just genuine, soothing oil massage.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="https://images.pexels.com/photos/6629609/pexels-photo-6629609.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hands with massage oil">
+          <h3>Full Body Oil Massage</h3>
+          <p>A flowing, full-body session with warm oils to ease overall tension, soothe tired muscles and help you completely unwind after a demanding week.</p>
+        </div>
+        <div class="service-card">
+          <img src="https://images.pexels.com/photos/6186744/pexels-photo-6186744.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hands massaging back">
+          <h3>Post-Workout Recovery</h3>
+          <p>Ideal after hard training. Focused work on tight areas to help muscles relax and recover, leaving you feeling looser and more refreshed.</p>
+        </div>
+        <div class="service-card">
+          <img src="https://images.pexels.com/photos/7365398/pexels-photo-7365398.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Relaxing back massage">
+          <h3>De-Stress & Restore</h3>
+          <p>The perfect reset after a long, stressful week. Slow, rhythmic strokes that promote deep relaxation and a sense of calm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Mobile Massage, Done Properly</h2>
+          <p>I’m Mr Massage, bringing professional, relaxing oil massage directly to your home or accommodation across the Fylde area.</p>
+          <p>Whether you’ve been hitting the gym hard and need your body to properly relax, or you’ve had a demanding week and simply want to switch off, I focus on what matters: genuine, skilled hands-on work that helps you feel better.</p>
+          <p>All sessions use quality oils, a proper portable table, and a calm, professional approach. I travel to you — no need to leave home.</p>
+          <p><strong>Sessions available:</strong> 60 or 90 minutes. Contact me for current availability and rates.</p>
+        </div>
+        <div class="about-img">
+          <img src="https://images.pexels.com/photos/6187264/pexels-photo-6187264.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Professional oil massage">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas" class="areas">
+    <div class="container">
+      <h2 class="section-title">Serving the Fylde Area</h2>
+      <p>Mobile service covering the Fylde coast and surrounding towns & villages.</p>
+      <div class="areas-list">
+        <span class="area-tag">Lytham St Annes</span>
+        <span class="area-tag">Blackpool</span>
+        <span class="area-tag">Cleveleys</span>
+        <span class="area-tag">Fleetwood</span>
+        <span class="area-tag">Poulton-le-Fylde</span>
+        <span class="area-tag">Kirkham</span>
+        <span class="area-tag">Wesham</span>
+        <span class="area-tag">And surrounding areas</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="container">
+      <h2 class="section-title">Book Your Relaxing Massage</h2>
+      <p class="section-sub">Ready to unwind? Get in touch to check availability.</p>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required placeholder="07xxx xxx xxx">
+        </div>
+        <div class="form-group">
+          <label for="location">Your Location (town/area)</label>
+          <input type="text" id="location" name="location" required placeholder="e.g. Lytham, Blackpool, Kirkham">
+        </div>
+        <div class="form-group">
+          <label for="service">Preferred Session</label>
+          <select id="service" name="service">
+            <option>Full Body Oil Massage (60 min)</option>
+            <option>Full Body Oil Massage (90 min)</option>
+            <option>Post-Workout Focus</option>
+            <option>Not sure — advise me</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message / Preferred Times</label>
+          <textarea id="message" name="message" rows="4" placeholder="Any specific areas of tension, preferred day/time, etc."></textarea>
+        </div>
+        <button type="submit">Send Enquiry</button>
+        <p class="note">This form is a demo. Update the contact details below with your real phone number and email before going live.</p>
+      </form>
+      <div class="direct-contact">
+        <p><strong>Or contact directly:</strong></p>
+        <p>Phone: <strong>07XXX XXX XXX</strong> (replace with your number)</p>
+        <p>Email: <strong>bookings@mrmassage-fylde.co.uk</strong> (replace with your email)</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Mr Massage. Mobile Relaxing Massage in the Fylde.</p>
+    <p class="disclaimer">
+      All massage services are provided for the purpose of relaxation and general muscle ease only. This is not a medical, clinical or therapeutic treatment and is not a substitute for professional medical advice or treatment. Please consult a doctor if you have any health concerns before booking.
+    </p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Thank you! This is a demonstration form. Please replace the contact details with your real phone and email, and connect the form to your preferred booking method (e.g. email, WhatsApp or a form service).');
+    }
+  </script>
+</body>
+</html>
